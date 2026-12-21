@@ -56,8 +56,8 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/guol9180/inkloom-api:${{ steps.release.outputs.sha }}
-            ghcr.io/guol9180/inkloom-api:latest
+            ghcr.io/${{ github.repository }}-api:${{ steps.release.outputs.sha }}
+            ghcr.io/${{ github.repository }}-api:latest
           cache-from: type=gha,scope=inkloom-api
           cache-to: type=gha,mode=max,scope=inkloom-api
       - name: Build and push Web image
@@ -70,7 +70,7 @@ jobs:
           build-args: |
             VITE_API_ORIGIN=https://api.inkloom.imhgl.com
           tags: |
-            ghcr.io/guol9180/inkloom-web:${{ steps.release.outputs.sha }}
-            ghcr.io/guol9180/inkloom-web:latest
+            ghcr.io/${{ github.repository }}-web:${{ steps.release.outputs.sha }}
+            ghcr.io/${{ github.repository }}-web:latest
           cache-from: type=gha,scope=inkloom-web
           cache-to: type=gha,mode=max,scope=inkloom-web

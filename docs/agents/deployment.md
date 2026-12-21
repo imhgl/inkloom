@@ -32,7 +32,7 @@ Resource and operational defaults:
 - Uploaded assets persist under `/data/assets` inside the same `inkloom-data` volume and remain immutable by content hash.
 - Deploy immutable commits or release artifacts. Do not deploy a dirty worktree.
 - Images are built outside the production host. This public repository's GitHub Actions publishes commit-tagged `linux/amd64` images to GHCR; the server only pulls and starts them.
-- Production deployment credentials and release orchestration live only in the private `guol9180/imhgl-ops` repository. This public repository stores no SSH host, deployment key, server path or GHCR read token.
+- Production deployment credentials and release orchestration live only in the private `imhgl/imhgl-ops` repository. This public repository stores no SSH host, deployment key, server path or GHCR read token.
 
 ## Environment
 
@@ -75,7 +75,7 @@ This workflow never connects to the production server and has no deployment secr
 
 ## Deployment
 
-Deploy the published full commit SHA from the private `guol9180/imhgl-ops` control plane. Its `verify` mode checks the dedicated deployment identity without changing containers; its `deploy` mode uploads the production Compose manifest, pulls the exact image tag and recreates the service.
+Deploy the published full commit SHA from the private `imhgl/imhgl-ops` control plane. Its `verify` mode checks the dedicated deployment identity without changing containers; its `deploy` mode uploads the production Compose manifest, pulls the exact image tag and recreates the service.
 
 Each successful deployment records the active commit in `/srv/apps/inkloom/DEPLOYED_RELEASE`. The shared entry records its control-plane revision in `/srv/platform/edge/DEPLOYED_RELEASE`.
 
