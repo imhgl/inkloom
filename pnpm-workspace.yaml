@@ -6,6 +6,9 @@ packages:
 allowBuilds:
   "@parcel/watcher": true
 
+minimumReleaseAgeExclude:
+  - dompurify@3.5.2
+
 overrides:
   katex: 0.19.1
   lodash-es@<4.18.1: 4.18.1
@@ -13,3 +16,5 @@ overrides:
   nanoid@<3.3.18: 3.3.18
   "nanoid@>=4.0.0 <5.1.16": 5.1.16
   sass@1.51.0: 1.108.2
+  cross-spawn: 7.1.2
+  dompurify: 3.5.2
